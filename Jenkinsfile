@@ -5,7 +5,7 @@ pipeline {
 
         stage('Clone Repo') {
             steps {
-                git 'https://github.com/your-repo/flask-app.git'
+                git 'https://github.com/Gurraiah123/flash-app.git'
             }
         }
 
