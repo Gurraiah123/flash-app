@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Clone') {
             steps {
-                git 'https://github.com/YOUR_USERNAME/flask-app.git'
+                git 'https://github.com/Gurraiah123/flash-app.git'
             }
         }
 
