@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Clone') {
             steps {
-                git ls-remote 'https://github.com/Gurraiah123/flash-app.git'
+               git branch: 'main', url: 'https://github.com/Gurraiah123/flash-app.git'
             }
         }
 
