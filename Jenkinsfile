@@ -1,28 +1,28 @@
 pipeline {
-    agent { label 'docker-agent' }
+    agent { label 'linux' }
 
     stages {
-
-        stage('Clone Repo') {
+        stage('Clone') {
             steps {
-                git 'https://github.com/Gurraiah123/flash-app.git'
+                git 'https://github.com/YOUR_USERNAME/flask-app.git'
             }
         }
 
-        stage('Build Docker Image') {
+        stage('Install Dependencies') {
             steps {
-                script {
-                    docker.build("flask-app")
-                }
+                sh '''
+                python3 -m venv venv
+                source venv/bin/activate
+                pip install -r requirements.txt
+                '''
             }
         }
 
-        stage('Run Container') {
+        stage('Run App') {
             steps {
-                script {
-                    sh 'docker rm -f flask-container || true'
-                    sh 'docker run -d -p 5000:5000 --name flask-container flask-app'
-                }
+                sh '''
+                nohup python3 app.py > output.log 2>&1 &
+                '''
             }
         }
     }
